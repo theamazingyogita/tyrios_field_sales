@@ -3,13 +3,15 @@ import 'package:flutter/foundation.dart';
 
 import 'api_error.dart';
 import 'api_error_type.dart';
+import 'api_interceptor.dart';
+import 'api_logger.dart';
 import 'api_result.dart';
 
 class ApiClient {
   ApiClient({
     required String baseUrl,
-    required this.getToken,
-    this.onUnauthorized,
+    required Future<String?> Function() getToken,
+    VoidCallback? onUnauthorized,
     Dio? dio,
   }) : _dio = dio ?? Dio() {
     _dio.options
@@ -17,17 +19,13 @@ class ApiClient {
       ..connectTimeout = _timeout
       ..sendTimeout = _timeout
       ..receiveTimeout = _timeout;
-    if (kDebugMode) {
-      _dio.interceptors.add(
-        LogInterceptor(requestHeader: false, responseHeader: false),
-      );
-    }
+    _dio.interceptors.add(
+      ApiInterceptor(getToken: getToken, onUnauthorized: onUnauthorized),
+    );
   }
 
   final Dio _dio;
   static const _timeout = Duration(seconds: 30);
-  final Future<String?> Function() getToken;
-  final VoidCallback? onUnauthorized;
 
   Future<ApiResult<T>> get<T>(
     String path, {
@@ -66,28 +64,22 @@ class ApiClient {
     Object? body,
     required T Function(dynamic json) parse,
   }) async {
-    String? token;
     try {
-      token = await getToken();
       final response = await _dio.request<dynamic>(
         path,
         data: body,
         queryParameters: query,
-        options: Options(
-          method: method,
-          headers: {if (token != null) 'Authorization': 'Bearer $token'},
-        ),
+        options: Options(method: method),
       );
       return ApiSuccess(parse(response.data));
     } on DioException catch (exception) {
-      final error = ApiError.fromDio(exception);
-
-      if (error.type == ApiErrorType.unauthorized && token != null) {
-        onUnauthorized?.call();
-      }
-      return ApiFailure(error);
+      return ApiFailure(ApiError.fromDio(exception));
     } catch (error, stackTrace) {
-      debugPrint('$method $path failed: $error\n$stackTrace');
+      ApiLogger.error(
+        '$method $path failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return ApiFailure(ApiError(ApiErrorType.unknown));
     }
   }
