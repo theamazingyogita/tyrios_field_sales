@@ -1,0 +1,41 @@
+# Repo-wide rules. Platform-specific rules live in each app's own .gitignore.
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+build/
+coverage/
+pubspec_overrides.yaml
+
+# Logs
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Signing keys and credentials
+key.properties
+sentry.properties
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.pfx
+*.mobileprovision
