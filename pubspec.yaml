@@ -1,0 +1,19 @@
+name: tyrios_field_sales_workspace
+publish_to: none
+environment:
+  sdk: ^3.10.7
+workspace:
+  - apps/field_sales
+  - packages/core_network
+  - packages/core_storage
+  - packages/feature_leads
+dev_dependencies:
+  melos: ^8.11.1
+melos:
+  scripts:
+    analyze:
+      exec: flutter analyze .
+    test:
+      exec: flutter test
+      packageFilters:
+        dirExists: test

@@ -40,7 +40,7 @@ dependencies:
   go_router: ^17.5.0
   intl: ^0.20.3
   sentry_flutter: ^9.30.2
-
+resolution: workspace
 dev_dependencies:
   flutter_test:
     sdk: flutter

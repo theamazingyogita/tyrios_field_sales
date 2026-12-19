@@ -36,7 +36,7 @@ class ApiError {
       DioExceptionType.badCertificate ||
       DioExceptionType.cancel ||
       DioExceptionType.unknown => ApiErrorType.unknown,
-      DioExceptionType.transformTimeout => throw UnimplementedError(),
+      DioExceptionType.transformTimeout => ApiErrorType.timeout,
     };
   }
 
