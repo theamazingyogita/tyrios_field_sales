@@ -11,6 +11,7 @@ import 'token_storage.dart';
 class ApiClient {
   ApiClient({
     required String baseUrl,
+    required String refreshPath,
     required TokenStorage tokenStorage,
     void Function()? onSessionExpired,
     HttpClientAdapter? httpClientAdapter,
@@ -25,6 +26,7 @@ class ApiClient {
       AuthInterceptor(
         dio: _dio,
         refreshDio: refreshDio,
+        refreshPath: refreshPath,
         tokenStorage: tokenStorage,
         onSessionExpired: onSessionExpired,
       ),
@@ -48,8 +50,6 @@ class ApiClient {
     required T Function(dynamic json) parse,
   }) => _send('GET', path, query: query, parse: parse);
 
-  /// Set [authenticated] to false for calls made before there is a session,
-  /// such as `/auth/token`.
   Future<ApiResult<T>> post<T>(
     String path, {
     Object? body,

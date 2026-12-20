@@ -10,21 +10,20 @@ class AuthInterceptor extends Interceptor {
   AuthInterceptor({
     required Dio dio,
     required Dio refreshDio,
+    required String refreshPath,
     required TokenStorage tokenStorage,
     void Function()? onSessionExpired,
   }) : _dio = dio,
        _refreshDio = refreshDio,
        _tokenStorage = tokenStorage,
+       _refreshPath = refreshPath,
        _onSessionExpired = onSessionExpired;
 
   static const skipAuthKey = 'skipAuth';
   static const _retriedKey = 'authRetried';
-  static const refreshPath = '/auth/refresh';
-
+  final String _refreshPath;
   final Dio _dio;
 
-  /// A Dio without this interceptor, so a failing refresh cannot trigger
-  /// another refresh.
   final Dio _refreshDio;
   final TokenStorage _tokenStorage;
   final void Function()? _onSessionExpired;
@@ -112,7 +111,7 @@ class AuthInterceptor extends Interceptor {
   Future<AuthToken?> _refresh(String refreshToken) async {
     try {
       final response = await _refreshDio.post<Map<String, dynamic>>(
-        refreshPath,
+        _refreshPath,
         data: {'refreshToken': refreshToken},
       );
       final body = response.data!;
