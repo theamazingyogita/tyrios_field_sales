@@ -49,6 +49,7 @@ class LeadFormView extends StatefulWidget {
 
 class _LeadFormViewState extends State<LeadFormView> {
   final _formKey = GlobalKey<FormState>();
+  AutovalidateMode _autovalidateMode = AutovalidateMode.disabled;
   late final _nameController = TextEditingController(text: widget.lead?.name);
   late final _companyController = TextEditingController(
     text: widget.lead?.company,
@@ -76,7 +77,10 @@ class _LeadFormViewState extends State<LeadFormView> {
   }
 
   void _save() {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      setState(() => _autovalidateMode = AutovalidateMode.onUserInteraction);
+      return;
+    }
     FocusScope.of(context).unfocus();
     context.read<LeadFormBloc>().add(
       OnClickSaveLeadEvent(
@@ -123,6 +127,7 @@ class _LeadFormViewState extends State<LeadFormView> {
             top: false,
             child: Form(
               key: _formKey,
+              autovalidateMode: _autovalidateMode,
               child: ListView(
                 padding: const EdgeInsets.all(16),
                 keyboardDismissBehavior:

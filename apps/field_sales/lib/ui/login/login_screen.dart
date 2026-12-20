@@ -29,6 +29,7 @@ class LoginView extends StatefulWidget {
 
 class _LoginViewState extends State<LoginView> {
   final _formKey = GlobalKey<FormState>();
+  AutovalidateMode _autovalidateMode = AutovalidateMode.disabled;
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
@@ -40,7 +41,10 @@ class _LoginViewState extends State<LoginView> {
   }
 
   void _submit() {
-    if (!_formKey.currentState!.validate()) return;
+    if (!_formKey.currentState!.validate()) {
+      setState(() => _autovalidateMode = AutovalidateMode.onUserInteraction);
+      return;
+    }
     FocusScope.of(context).unfocus();
     context.read<LoginBloc>().add(
       OnClickLoginEvent(
@@ -80,6 +84,7 @@ class _LoginViewState extends State<LoginView> {
                 child: AutofillGroup(
                   child: Form(
                     key: _formKey,
+                    autovalidateMode: _autovalidateMode,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
