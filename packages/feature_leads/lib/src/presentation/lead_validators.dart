@@ -4,8 +4,9 @@ class LeadValidators {
   static final _indianMobile = RegExp(r'^(?:\+91)?[6-9]\d{9}$');
 
   static String? name(String? value) {
-    if (value == null || value.trim().isEmpty)
+    if (value == null || value.trim().isEmpty) {
       return LeadStrings.nameEmptyError;
+    }
     return null;
   }
 

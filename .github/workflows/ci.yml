@@ -22,7 +22,7 @@ jobs:
         run: flutter pub get
 
       - name: Analyze all packages
-        run: dart run melos run analyze
+        run: dart run melos run analyze --no-select
 
       - name: Test all packages
-        run: dart run melos run test
+        run: dart run melos run test --no-select
