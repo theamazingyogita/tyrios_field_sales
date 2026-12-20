@@ -186,6 +186,20 @@ has one pattern.
    sends the user to login. If refresh fails with a 500 or no network, the request fails but the
    session is kept, so a flaky network or the mock's random 500s don't log reps out.
 
+Example from a real run, where two requests hit an expired token at the same time:
+
+```
+GET  https://dev.api.tyrios.test/leads?page=1&q=     expired token
+GET  https://dev.api.tyrios.test/leads?page=1&q=     expired token
+POST https://dev.api.tyrios.test/auth/refresh        one refresh for both
+200  https://dev.api.tyrios.test/auth/refresh
+Session refreshed
+GET  https://dev.api.tyrios.test/leads?page=1&q=     retried with the new token
+GET  https://dev.api.tyrios.test/leads?page=1&q=     retried with the new token
+200  https://dev.api.tyrios.test/leads?page=1&q=
+200  https://dev.api.tyrios.test/leads?page=1&q=
+```
+
 Errors from Dio are mapped to a typed `ApiError` (`connection`, `timeout`, `unauthorized`,
 `forbidden`, `notFound`, `conflict`, `server`, and so on) inside an `ApiResult`, so callers never
 handle raw Dio exceptions.
