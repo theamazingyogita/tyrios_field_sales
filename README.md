@@ -258,3 +258,14 @@ Why this strategy:
 A production version could keep the rejected edit and offer "keep mine or keep theirs". That is a
 small addition on top of this approach, because the queue entry is still available at the point the
 conflict is detected.
+
+## How I used AI tools
+
+I used Claude (Anthropic) as an assistant during the assignment:
+
+- **Mock API and the `feature_leads` package.** Both contain a lot of repetitive work (endpoint handlers, sample data, models, cache and queue plumbing), so I used AI to write them and then reviewed and adjusted the code.
+- **Melos.** This was my first time using Melos, so I used AI to guide me through setting up the workspace, the scripts and the CI commands.
+- **Tests.** I used AI to help write the tests.
+- **Clean abstractions.** I used AI as a guide on how to split the code into clean layers and packages.
+
+I ran the analysis and tests locally and in CI, tested the app on the simulator, and can explain and change any part of the code.
