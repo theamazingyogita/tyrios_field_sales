@@ -26,7 +26,6 @@ class LocalDatabase {
     }
   }
 
-  /// Closes all boxes, for example in tests.
   Future<void> close() async {
     await Hive.close();
     _boxes.clear();
