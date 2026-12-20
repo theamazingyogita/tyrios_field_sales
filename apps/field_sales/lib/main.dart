@@ -52,21 +52,36 @@ Future<void> main() async {
     session: session,
   );
 
-  await SentryFlutter.init(
-    (options) {
-      options.dsn = AppConfig.sentryDsn;
-      options.sendDefaultPii = false;
-    },
-    appRunner: () => runApp(
-      FieldSalesApp(
-        session: session,
-        connectivity: connectivity,
-        authRepository: authRepository,
-        leadRepository: leadRepository,
-        router: router,
-      ),
-    ),
+  final app = FieldSalesApp(
+    session: session,
+    connectivity: connectivity,
+    authRepository: authRepository,
+    leadRepository: leadRepository,
+    router: router,
   );
+
+  var appStarted = false;
+  void startApp() {
+    if (appStarted) return;
+    appStarted = true;
+    runApp(app);
+  }
+
+  if (AppConfig.sentryDsn.isEmpty) {
+    startApp();
+    return;
+  }
+
+  try {
+    await SentryFlutter.init((options) {
+      options.dsn = AppConfig.sentryDsn;
+      options.environment = AppConfig.isProd ? 'prod' : 'dev';
+      options.sendDefaultPii = false;
+    }, appRunner: startApp);
+  } catch (error) {
+    debugPrint('Sentry could not start: $error');
+    startApp();
+  }
 }
 
 class FieldSalesApp extends StatelessWidget {
