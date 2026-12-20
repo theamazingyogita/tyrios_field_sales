@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 
 import 'api_logger.dart';
 
-/// Logs every request, response and error.
 class LoggingInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
